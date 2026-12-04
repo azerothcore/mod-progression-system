@@ -29,3 +29,15 @@ UPDATE `item_loot_template`
 SET `Item` = 40753, `Comment` = 'Large Satchel of Spoils - Emblem of Valor'
 WHERE `Entry` = 43346
 AND `Item` IN (40752, 47241);
+
+-- Sartharion (10M) bonus emblem per drake left up: Emblem of Heroism.
+-- 10-man links its drake loot modes 2/4/8 to reference 34349 too (azerothcore-wotlk#28666),
+-- but that reference is shared with 25-man and turned into Valor above. Give 10-man its own.
+SET @REF_OS10_HEROISM = 80130;
+DELETE FROM `reference_loot_template` WHERE `Entry` = @REF_OS10_HEROISM;
+INSERT INTO `reference_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
+(@REF_OS10_HEROISM, 40752, 0, 100, 0, 1, 0, 1, 1, 'Emblem of Heroism');
+
+UPDATE `creature_loot_template`
+SET `Reference` = @REF_OS10_HEROISM
+WHERE `Entry` = 28860 AND `Reference` = 34349 AND `LootMode` IN (2, 4, 8);
