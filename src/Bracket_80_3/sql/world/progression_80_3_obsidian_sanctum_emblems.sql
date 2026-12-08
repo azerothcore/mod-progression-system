@@ -22,3 +22,10 @@ WHERE `Entry` = 43347 AND `Item` IN (40752, 40753, 47241);
 UPDATE `item_loot_template`
 SET `Item` = @CONQUEST, `Comment` = 'Large Satchel of Spoils - Emblem of Conquest'
 WHERE `Entry` = 43346 AND `Item` IN (40752, 40753, 47241);
+
+-- Both raid sizes now drop the same emblem: Sartharion (10M) goes back to the shared
+-- per-drake reference, which became Conquest above.
+UPDATE `creature_loot_template`
+SET `Reference` = 34349
+WHERE `Entry` = 28860 AND `Reference` = 80130 AND `LootMode` IN (2, 4, 8);
+DELETE FROM `reference_loot_template` WHERE `Entry` = 80130;
