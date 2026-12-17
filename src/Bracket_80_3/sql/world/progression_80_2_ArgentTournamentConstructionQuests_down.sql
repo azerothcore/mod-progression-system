@@ -5,5 +5,5 @@ DELETE FROM `creature_queststarter` WHERE `quest` IN (13820, 13681, 13627);
 DELETE FROM `creature_questender` WHERE `quest` IN (13820, 13681, 13627);
 
 -- 3.2 removed the construction dailies' world targets.
-DELETE FROM `creature` WHERE `id` = 33308 AND `guid` BETWEEN 25984 AND 25995;
+DELETE FROM `creature` WHERE `id` = 33308 AND `guid` BETWEEN 39918 AND 39929;
 DELETE FROM `gameobject` WHERE `id` = 194461 AND `guid` BETWEEN 5684 AND 5757;

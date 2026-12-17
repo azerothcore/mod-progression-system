@@ -14,7 +14,7 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
 
 -- World targets of the construction dailies. They existed from 3.1 until 3.2 removed them, so
 -- they live here and Bracket_80_3 takes them out again.
-SET @CGUID := 25984;
+SET @CGUID := 39918;
 SET @OGUID := 5684;
 
 DELETE FROM `creature` WHERE `id` = 33308 AND `guid` BETWEEN @CGUID+0 AND @CGUID+11;
