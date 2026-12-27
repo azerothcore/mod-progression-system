@@ -1,5 +1,5 @@
--- 80 level range - Arena Season 8
--- restore the armor quartermasters in Stormwind and Orgrimmar
+-- Arena Season 8 armor quartermasters in Stormwind and Orgrimmar
+-- restore the vendor and repair flags that Bracket_0 removes
 UPDATE `creature_template` SET `npcflag` = `npcflag`|128|4096 WHERE `entry` IN (
 34075, -- Captain Dirgehammer
 34078, -- Lieutenant Tristia
