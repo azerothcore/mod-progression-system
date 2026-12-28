@@ -21,6 +21,7 @@
 #include "Player.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
+#include "SpellInfo.h"
 
 #include "ProgressionSystem.h"
 
