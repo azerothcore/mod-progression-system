@@ -23,6 +23,7 @@
 #include "Group.h"
 #include "LFGMgr.h"
 #include "PassiveAI.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
@@ -50,7 +51,7 @@ public:
                     {
                         if (Player* groupMember = itr->GetSource())
                         {
-                            groupMember->TeleportTo(WorldLocation(33, -220.035690f, 2145.058105f, 90.624962f, 2.792244f));
+                            groupMember->GetMovementMgr().TeleportTo(WorldLocation(33, -220.035690f, 2145.058105f, 90.624962f, 2.792244f));
                         }
                     }
 
@@ -99,9 +100,9 @@ public:
         if (action == 100)
         {
             if (player->GetTeamId() == TEAM_ALLIANCE)
-                player->TeleportTo(WorldLocation(0, -8840.988281f, 651.726135f, 96.999428f, 0.473160f));
+                player->GetMovementMgr().TeleportTo(WorldLocation(0, -8840.988281f, 651.726135f, 96.999428f, 0.473160f));
             else
-                player->TeleportTo(WorldLocation(1, 1660.330933f, -4425.020020f, 17.528446f, 5.051634f));
+                player->GetMovementMgr().TeleportTo(WorldLocation(1, 1660.330933f, -4425.020020f, 17.528446f, 5.051634f));
 
             CloseGossipMenuFor(player);
         }

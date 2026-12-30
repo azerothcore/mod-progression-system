@@ -17,6 +17,7 @@
 
 #include "Group.h"
 #include "Player.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
@@ -43,7 +44,7 @@ public:
                     {
                         if (Player* groupMember = itr->GetSource())
                         {
-                            groupMember->TeleportTo(WorldLocation(230, 908.184814f, -160.890640f, -49.760090f, 2.042036f));
+                            groupMember->GetMovementMgr().TeleportTo(WorldLocation(230, 908.184814f, -160.890640f, -49.760090f, 2.042036f));
                         }
                     }
 
