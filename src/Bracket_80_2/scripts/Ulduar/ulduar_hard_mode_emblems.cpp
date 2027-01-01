@@ -8,6 +8,11 @@
 #include "ScriptMgr.h"
 #include "SharedDefines.h"
 
+// LootStore.h is split from LootMgr.h in a newer core; older cores do not have it
+#if __has_include("LootStore.h")
+#include "LootStore.h"
+#endif
+
 enum UlduarEmblems
 {
     ITEM_EMBLEM_OF_VALOR    = 40753,
